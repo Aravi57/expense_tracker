@@ -11,6 +11,7 @@
     <script>
       // Apply the saved theme before first paint so there's no flash
       try {
+        if (/[?&]embed=homedash/.test(location.search) && window.parent !== window) throw 0;   // HomeDash sets the theme
         const t = localStorage.getItem('theme');
         const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
