@@ -205,7 +205,10 @@ test.describe('Credit cards', () => {
     await expect(app.getByRole('button', { name: /^HDFC.*₹1,00,000/ })).toBeVisible();
 
     // Pay the full bill from HDFC
-    await app.getByRole('button', { name: 'Pay bill' }).click();
+    // On phones the floating add button can sit over Pay bill near the bottom edge; tap it mid-screen
+    const payBill = app.getByRole('button', { name: 'Pay bill' });
+    await payBill.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await payBill.click();
     const pay = app.getByRole('dialog');
     await expect(pay.getByRole('heading', { name: 'Pay Millennia' })).toBeVisible();
     await expect(pay.getByLabel('Pay from')).toHaveValue(/.+/);
