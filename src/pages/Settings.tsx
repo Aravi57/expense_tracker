@@ -12,7 +12,6 @@ import { PageHeader } from '../components/Layout';
 import { Button, Card, Field, Input, Segmented, Sheet } from '../components/ui';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme, type ThemeChoice } from '../hooks/useTheme';
-import { EMBED } from '../lib/embed';
 import { downloadCsv } from '../lib/csv';
 import { supabase } from '../lib/supabase';
 import { ACCOUNT_TYPES } from '../lib/format';
@@ -78,7 +77,7 @@ export default function Settings() {
           <Button variant="secondary" className="mt-3" onClick={() => setPasswordOpen(true)}>Change password</Button>
         </Card>
 
-        {!EMBED && <Card title="Appearance">
+        <Card title="Appearance">
           <Segmented<ThemeChoice> value={theme} onChange={setTheme} options={[
             { value: 'system', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' },
           ]} />
@@ -86,7 +85,7 @@ export default function Settings() {
             {theme === 'system' ? <Monitor className="h-3.5 w-3.5" /> : theme === 'light' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             {theme === 'system' ? 'Follows your device setting' : `Always ${theme}`}
           </p>
-        </Card>}
+        </Card>
 
         <Card title="Total balance">
           <p className="mb-3 text-sm text-muted">Choose which kinds of account count toward the total balance on Home.</p>

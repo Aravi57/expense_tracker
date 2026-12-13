@@ -7,12 +7,10 @@ import App from './App';
 import { queryClient } from './api/client';
 import { ConfirmProvider } from './components/confirm';
 import { AuthProvider } from './hooks/useAuth';
-import { initEmbed } from './lib/embed';
 import './index.css';
 
 // Installable, offline-capable app shell; updates apply automatically
 registerSW({ immediate: true });
-initEmbed();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

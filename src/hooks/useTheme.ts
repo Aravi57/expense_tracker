@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { EMBED } from '../lib/embed';
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
 
@@ -17,7 +16,6 @@ export function useTheme() {
   const [theme, setTheme] = useState<ThemeChoice>(read);
 
   useEffect(() => {
-    if (EMBED) return;   // inside HomeDash, HomeDash decides light or dark
     const media = matchMedia('(prefers-color-scheme: dark)');
     const apply = () =>
       document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches));
